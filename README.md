@@ -1,73 +1,44 @@
-# Amazon_sales_india_dashboard  
-# 📊 Amazon India Sales & Revenue Loss Analytics Dashboard
+# Amazon India Sales Dashboard
 
-![Microsoft Excel](https://shields.io)
-![Pivot Tables](https://shields.io)
-![Data Intelligence](https://shields.io)
+**Student:** Nishu Mishra |  **Tool used:** Microsoft Excel
 
-## 🔍 Business Problem & Context
-E-commerce platforms generate massive transactional volume, yet high gross sales often mask **profitability leaks caused by returns and cancellations**. 
+## 1. Project overview
+High sales figures can hide revenue leakage when orders are cancelled or returned across categories, fulfillment channels, and months. This dashboard helps business managers and operations stakeholders evaluate sales, profit, order volume, and potential revenue loss across states, payment methods, and fulfillment modes to support data-driven decisions.
 
-This project analyzes **Amazon India** sales data using **Microsoft Excel** to answer critical business questions:
-* *Which product categories and individual SKUs drive the highest revenue and profit margins?*
-* *Which Indian states generate the highest order density?*
-* *How do sales, orders, and product returns fluctuate on a **month-over-month** basis?*
+## 2. Dataset
+* **Rows and columns:** Up to 1,40,014 rows and 14 columns (after adding the new month/per-month field to the original 13 columns: `Order Date`, `Product Category`, `Product Name`, `Sales Amount`, `Profit`, `Order ID`, `Order Status`, `Payment Method`, `Fulfilment Method`, `State`, `Units Sold`, `Return and Cancellation Details`, plus the new month field; verify exact row count in your raw data table before submitting).
+* **Date range:** Jan 2024 to Aug 2026.
+* **What the brief asked for:** Analyzing overall sales, profit, orders, product performance, and customer order trends, while tracking profitable categories, cancelled and returned orders, and performance across states, payment methods, and fulfillment methods.
 
----
+## 3. Data preparation
+* **Checks done:** Checked the dataset for missing values and duplicate records, and verified data types and date formats.
+* **Fields I created:** Added a new month / per-month field (`Month-Year` / month column) to track monthly performance cleanly.
+* **How I treated cancelled and returned orders:** Analyzed cancelled and returned orders separately from completed/overall figures so that revenue leakage and order fulfillment issues are visible rather than masked by gross top-line sales.
 
-## 🖼️ Interactive Dashboard Preview
-![Amazon India Sales Dashboard](./dashboard-preview.png)
+## 4. KPI definitions
+* **Total Sales =** Sum of all sales amounts across orders (`₹15.58 Cr` in the current view; Average Sales per order = `Total Sales / Unique Order IDs` = `₹15,579` across `10,000` orders and `24,926` units sold).
+* **Profit Margin % =** `(Total Profit / Total Sales) × 100` (`Total Profit = ₹3.32 Cr`, `Profit Margin % = 21.3%`).
+* **Return Rate % =** `(Returned Orders / Total Orders) × 100` *(Add exact Return Rate % and Cancellation Rate % from your sheet)*.
 
----
+## 5. Dashboard preview
+![Dashboard](dashboard-preview.png)
 
-## ⚙️ Data Analytics Workflow (End-to-End)
-1. **Data Cleaning & Validation:** Standardized date formats, extracted monthly timelines, handled missing values, and structured raw transactional records in `Amazon Sales Data India.xlsx`.
-2. **Feature Engineering:** Created calculated columns for **Profit Margins**, **Order Fulfillment Status flags**, and **Revenue Loss metrics**.
-3. **Data Modeling (Pivot Tables):** Built multi-layered Pivot Tables inside the analytical workbook to aggregate sales, profit, and unit volume across categories, states, and products.
-4. **KPI & Dashboard Design:** Designed an executive-ready, single-screen interactive dashboard (`dashboard.xlsx`) featuring an interactive **Monthly Slicer**, KPI cards, and custom Pivot Charts.
+## 6. Key findings
+1. **Top-line scale vs. margin cushion:** The business generated approximately **₹15.58 Cr** in total sales and **₹3.32 Cr** in total profits (**21.3%** profit margin) across **10,000** orders and **24,926** units sold (**₹15,579** average order value)—meaning overall volume is strong, while protecting a ~21.3% margin requires keeping post-order losses and fulfillment costs in check.
+2. **Monthly shifts signal changing demand and execution:** With the added monthly field, monthly sales and profit trends show fluctuations across periods, indicating that seasonal demand, promotions, or operational shifts affect both revenue and take-home profit.
+3. **Category, channel, and regional concentration:** Sales, profit, units sold, and return/cancellation patterns vary across product categories, states, payment methods, and fulfillment modes—pointing to specific pockets where revenue is concentrated or leaking *(Add 1–2 exact category/state/return numbers from your sheet here)*.
 
----
+## 7. Recommendations
+1. **Protect margin in high-return/cancellation pockets:** Because returns and cancellations reduce realized value even when headline sales look strong, audit categories, payment methods, and fulfillment modes with higher return or cancellation rates to cut revenue leakage.
+2. **Align inventory and promotions with monthly & regional patterns:** Use the monthly trend alongside state and category performance to plan stock levels and campaigns ahead of peak months, reducing stockouts on top items and excess stock on slower ones.
+3. **Monitor unit economics alongside top-line growth:** Track profit margin and order quality alongside sales growth so promotional pushes or high-volume categories do not quietly compress margins.
 
-## 📈 Dashboard Modules & Analytical Breakdown
+## 8. How to use the dashboard
+* **KPI Cards:** Start at the top to check Total Sales, Total Profits, Profit Margin %, Total Orders, Units Sold, and Average Sales for a quick overview.
+* **Slicers and Filters:** Use the Monthly Slicer *(and list any other slicers/filters on your dashboard, such as Category, State, Payment Method, Fulfilment Method, or Order Status)* to filter visuals by period or segment.
+* **Trend, Breakdown & Status Visuals:** Review the monthly sales/profit trend, category/product charts, order status/returns/cancellations breakdown, and state/payment/fulfillment visuals, and refresh Pivot Tables whenever source data updates.
 
-| Dashboard Module | Business Metric Tracked | Strategic Purpose |
-| :--- | :--- | :--- |
-| **Executive KPI Banner** | Total Sales, Total Profit, Total Orders, Units Sold | Instant snapshot of overall business health. |
-| **Monthly Trend Slicer** | Month-by-Month Filtering | Allows stakeholders to track seasonal spikes and monthly performance shifts. |
-| **Category Performance** | Sales, Profit & Units Sold by Category | Identifies high-margin vs. high-volume categories. |
-| **Product Leaderboard** | Top 10 Products by Sales | Pinpoints hero products for inventory prioritization. |
-| **Regional Distribution** | State-Wise Order Volume | Highlights top-performing Indian states for targeted marketing & logistics. |
-| **Fulfillment & Leakage** | Order Status Split & Return Rate (%) | Quantifies exact **Revenue Loss** from returned and cancelled orders. |
-
----
-
-## 💡 Strategic Recommendations (Business Impact)
-Based on the analytical framework built into this dashboard, stakeholders can take three immediate actions:
-* **Reduce Return Rate:** Audit peak-return months and top-returned categories to resolve sizing, packaging, or delivery delay issues.
-* **Optimize Seasonal Inventory:** Use the **Monthly Slicer** insights to stock up on **Top 10 revenue-generating products** ahead of high-demand months.
-* **Protect Profit Margins:** Re-evaluate pricing or shipping costs for high-volume categories that yield low net profit.
-
----
-
-## 📂 Repository Contents
-
-| File Name | Format | Description |
-| :--- | :--- | :--- |
-| `Amazon Sales Data India.xlsx` | Excel Workbook | Standalone raw dataset used as the single source of truth. |
-| `dashboard.xlsx` | Excel Workbook | **Main Interactive File:** Contains both the connected Pivot Tables and the final Dashboard with the **Monthly Slicer**. |
-| `dashboard.pdf` | PDF Document | Static, high-resolution export of the final Dashboard view. |
-| `Pivot Tables.pdf` | PDF Document | Separate PDF report of all Pivot Table summaries and objective calculations. |
-| `project review.pdf` | PDF Document | Complete project documentation, methodology, and review notes. |
-| `dashboard-preview.png` | Image (PNG) | Visual preview of the dashboard displayed above. |
-
----
-
-## 🚀 How to Explore This Project
-1. **View Online (No Download Needed):** Click directly on `dashboard.pdf`, `Pivot Tables.pdf`, or `project review.pdf` in this repository to view the reports and underlying analysis in your browser.
-2. **Interact Locally:** Download `dashboard.xlsx`, open it in **Microsoft Excel** (in Read-Only mode), and click on the **Monthly Slicer** to dynamically filter all dashboard metrics by specific months.
-
----
-
-## 👩‍💻 Author
-**Nishu Mishra**  
-
+## 9. Limitations
+* Depends on the accuracy, completeness, and timely refreshing of the source dataset and recorded order status fields.
+* Covers historical data (`Jan 2024 – Aug 2026`) and does not forecast future sales.
+* Limited to the 14 available columns; does not cover detailed customer-level behavior, customer satisfaction scores, or full cost/expense breakdowns beyond the dataset.
