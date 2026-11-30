@@ -3,7 +3,7 @@
 
 ![Microsoft Excel](https://shields.io)
 ![Pivot Tables](https://shields.io)
-![Business Intelligence](https://shields.io)
+![Data Intelligence](https://shields.io)
 
 ## 🔍 Business Problem & Context
 E-commerce platforms generate massive transactional volume, yet high gross sales often mask **profitability leaks caused by returns and cancellations**. 
